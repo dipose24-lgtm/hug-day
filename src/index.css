@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-romantic-brown: #3d2b1f;
+  --color-primary-warm: hsl(20, 50%, 80%);
+  --color-accent-pink: hsl(350, 40%, 75%);
+  --color-hug-bg-start: hsl(25, 45%, 96%);
+  --color-hug-bg-end: hsl(20, 50%, 88%);
+  
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Cormorant Garamond", serif;
+  
+  --background-image-romantic-gradient: linear-gradient(180deg, hsl(25,45%,96%), hsl(20,50%,88%));
+}
+
+@layer base {
+  body {
+    @apply m-0 p-0 font-body text-romantic-brown min-h-screen;
+    background: linear-gradient(180deg, hsl(25,45%,96%), hsl(20,50%,88%));
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .romantic-card {
+    @apply bg-white/40 backdrop-blur-md rounded-3xl p-8 border border-white/20 shadow-xl;
+  }
+  
+  .shimmer-btn {
+    @apply relative overflow-hidden bg-gradient-to-r from-primary-warm to-accent-pink text-romantic-brown font-heading px-8 py-3 rounded-full shadow-lg transition-transform hover:scale-105 active:scale-95;
+  }
+
+  .shimmer-btn::after {
+    @apply content-[''] absolute top-0 -left-[100%] w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent;
+    animation: shimmer 2s infinite;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    left: 100%;
+  }
+}
+
+/* Custom scrollbar for message card */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
